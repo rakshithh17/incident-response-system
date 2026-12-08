@@ -1,0 +1,35 @@
+name: Incident Response System CI
+
+on:
+  push: 
+    branches: 
+    - main
+
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service:
+          - app-service
+          - inventoryservice
+          - moniter-service
+          - paymentservice
+          - recovery-service
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build application
+        run: ./mvnw clean package
+        working-directory: ./${{ matrix.service }}
